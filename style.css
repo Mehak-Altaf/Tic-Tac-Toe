@@ -1,0 +1,114 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe6f2, #f8d7e8);
+  font-family: "Poppins", sans-serif;
+  color: #2c2c2c;
+}
+
+.game-container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 50px 60px;
+  border-radius: 25px;
+  box-shadow: 0 8px 30px rgba(255, 182, 193, 0.35);
+}
+
+h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #e91e63, #9c27b0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+
+#msg {
+  font-size: 1.2rem;
+  color: #d63384;
+  margin-bottom: 25px;
+  font-weight: 500;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 130px);
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 35px;
+}
+
+.box {
+  width: 130px;
+  height: 130px;
+  font-size: 3rem;
+  font-weight: 700;
+  border-radius: 20px;
+  border: 2px solid #f4a1c2;
+  background: rgba(255, 240, 245, 0.9);
+  box-shadow: 0 4px 10px rgba(214, 51, 132, 0.15);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.box:hover:not(:disabled) {
+  background: #ffe0eb;
+  transform: scale(1.05);
+}
+
+.box:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+/* Symbol Colors */
+.O {
+  color: #e91e63; /* Deep pink for O */
+  animation: pop 0.2s ease;
+}
+
+.X {
+  color: #9c27b0; /* Purple for X */
+  animation: pop 0.2s ease;
+}
+
+/* Buttons */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button {
+  background: linear-gradient(90deg, #ff4d88, #d63384);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 4px 15px rgba(214, 51, 132, 0.4);
+}
+
+/* Animation */
+@keyframes pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
